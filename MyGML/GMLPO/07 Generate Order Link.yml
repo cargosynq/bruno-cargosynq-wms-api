@@ -1,0 +1,23 @@
+info:
+  name: Generate MyGML Order Link
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{mygmlendpoint}}/ords/gmlcloud2/cargosynq/orders/{{gmlpoId}}/link"
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Generates a signed APEX page 99 link for an existing MyGML order.
+  Select the development environment and set gmlpoId to the order's po_sequ
+  (for example, 156270). The Create request also populates gmlpoId.
+  Send with an empty body and no authentication for the development endpoint.
+  Copy mygml_url from the response and open it in the browser where you are
+  already logged into MyGML. Do not edit the returned URL's order ID or checksum.
